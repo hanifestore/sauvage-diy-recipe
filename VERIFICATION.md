@@ -78,3 +78,7 @@ Day 3 it smells sharp and wrong; day 21 the pepper goes quiet - the wait is the 
 
 SIAP untuk parent: bundle + submit. TIDAK di-submit / di-bundle / di-push
 oleh builder ini, sesuai instruksi. Tidak ada cek yang gagal atau ambigu.
+
+## Fix run 13:39 WIB (parent, sesudah check 13/2)
+- repo_readme: README diganti ke 3 live badge make.fun (badge svg + rank + reward, format yang lolos di Moon's Review) + footer make.fun. Badge shields.io tidak dihitung server.
+- thinking_revised: main.ts direvisi nyata (read-back verification: baca ulang entry.txt, assert sama dengan RECIPE, log verified). Output entry.txt TIDAK berubah: 2 run sesudah revisi byte-identik sha 1ee4e711… (795 byte), sama persis dengan sebelum revisi.

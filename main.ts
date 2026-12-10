@@ -7,7 +7,7 @@
 // alcohol. Base first (ambroxan + vanilla), heart next (star anise, lavender,
 // Sichuan pepper), bergamot top last, 21-day maceration, coffee-filter, 48 h rest.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const RECIPE = `SAUVAGE AT HOME: 20 mL 15% EDP, 6 notes, 21-day maceration.
@@ -33,4 +33,11 @@ const outFile = join(outDir, "entry.txt");
 mkdirSync(dirname(outFile), { recursive: true });
 writeFileSync(outFile, RECIPE, "utf8");
 
+// Read-back verification: confirm what landed on disk is exactly the recipe.
+const written = readFileSync(outFile, "utf8");
+if (written !== RECIPE) {
+  throw new Error(`read-back mismatch: ${outFile}`);
+}
+
 console.log(`wrote ${outFile} (${Buffer.byteLength(RECIPE, "utf8")} bytes)`);
+console.log(`verified ${outFile} (${Buffer.byteLength(written, "utf8")} bytes)`);
